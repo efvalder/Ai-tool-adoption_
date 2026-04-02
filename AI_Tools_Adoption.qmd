@@ -1,0 +1,145 @@
+---
+title: "AI Coding and Productivity Tools: Adoption Guidance"
+author: "Enrique F. Valderrama Araya, Ph.D."
+format:
+       html:
+         output-file: index.html
+
+date: 2026-04-02
+date-modified: last-modified
+---
+
+# Overview
+
+This document compares AI-assisted coding and productivity tools for university adoption.  
+It considers **coding workflows, productivity tasks, privacy, and local vs cloud execution**, highlighting how these tools can support **students, faculty, and staff**.
+
+> **Last updated April 2026.** Several tools have undergone major releases since early 2025: GitHub Copilot CLI is now a full agentic terminal agent; Claude Code has expanded to VS Code, Desktop, Web, and JetBrains; OpenClaw is now an official Ollama product; and Copilot Cowork officially launched as the M365 execution layer.
+
+# Comparative Table
+
+| Product / Setup | Primary Use Case | Runtime | Terminal-based? | Local Access to Files? | Config / Customization | Data Leaves Computer? | Beneficiaries & How |
+|-----------------|-----------------|---------|----------------|-----------------------|----------------------|----------------------|-------------------|
+| **GitHub Copilot CLI** | Agentic terminal coding: `/plan`, `/fleet`, multi-model, GitHub-native (issues, PRs, branches) | Cloud | ✅ | Yes | `AGENTS.md`, Agent Skills, `.github/copilot-instructions.md` | ✅ | Students & Faculty: coding labs, planning, EDA, PR automation. Staff: scripting, workflow delegation. |
+| **Claude Code** | Multi-step coding across Terminal, VS Code, Desktop app, Web, and JetBrains; remote sessions via Channels | Cloud | ✅ | Yes | `CLAUDE.md`; Channels (Telegram, Discord, Slack, iMessage); Scheduled tasks | ✅ | Students & Faculty: multi-file refactors, coding reasoning, mobile-to-terminal handoff. Staff: script generation/testing. |
+| **Perplexity CLI** | Terminal research / Q&A, lightweight coding queries | Cloud | ✅ | No | CLI flags, API tokens | ✅ | Students & Faculty: research queries, quick answers. Staff: research & report summaries. |
+| **Perplexity Computer** | Cloud-based autonomous workflow agent | Cloud | ❌ | No | Web interface, task goals | ✅ | Faculty & Staff: multi-step research, document preparation, automated workflows. Students: limited. |
+| **Microsoft 365 Copilot** | Productivity assistance in Word/Excel/Teams; Wave 3 adds embedded agentic capabilities (App Builder, Workflows agents) | Cloud | ❌ | No | App-specific prompt tuning; Copilot Studio | ✅ | Faculty & Staff: drafting documents, summarizing emails, preparing reports, building custom agents. Students: limited (12-month M365 Premium offer available). |
+| **Copilot Cowork (M365)** | Execution layer for M365 — delegates tasks and takes real actions across Outlook, Teams, Excel, and files; grounded in Work IQ | Cloud | ❌ | No | Natural language task goals; plan-with-checkpoints UI | ✅ | Faculty & Staff: scheduling, meeting prep, company research, launch plans, cross-app coordination. Launched March 2026. |
+| **Local LLM + CLI wrapper (Ollama, Shell-GPT)** | Self-hosted code assistance, code Q&A | Local | ✅ | Yes | Script or prompt templates; Ollama model selector | ❌ | Students & Faculty: secure labs, coding exercises, reproducible AI experiments. Staff: secure automation scripts. |
+| **OpenClaw (via Ollama)** | Personal AI assistant bridging messaging apps (WhatsApp, Telegram, Slack, Discord, iMessage) to local/cloud coding agents | Local/Cloud | ✅ | ✅ | `ollama launch openclaw`; `openclaw configure`; model selector; messaging channel configs | ❌ (local) / ✅ (cloud models) | Students & Faculty: secure workflow automation from any device. Staff: automated document workflows, scheduling, system tasks via chat. |
+
+# Decision Tree with Privacy & Runtime Colors
+
+```{mermaid}
+%%{init: {'theme': 'default', 'themeVariables': {'fontSize': '32px'}}}%%
+graph TD
+A[Start: What is the main purpose?] --> B{Coding & Development?}
+A --> C{Productivity & Admin?}
+
+%% Coding branch
+B --> D[Yes: Terminal-based coding tasks]
+D --> E{Sensitive / private data?}
+E --> F[Yes → Local LLM + CLI wrapper]
+E --> G[No → GitHub Copilot CLI or Claude Code]
+E --> K[Lightweight research → Perplexity CLI]
+
+%% Productivity branch
+C --> H[Yes: Office workflows / document & scheduling]
+H --> I[Microsoft 365 Copilot]
+H --> J[Copilot Cowork for cross-app tasks]
+H --> L[Autonomous workflow → Perplexity Computer]
+
+%% Autonomous local agents
+B --> M[Advanced autonomous tasks?]
+M --> N[Yes → OpenClaw via Ollama]
+
+%% Style colors
+style F fill:#b3e6b3,stroke:#2e7d32,stroke-width:2px,color:#000
+style G fill:#ffe0b3,stroke:#ff8c00,stroke-width:2px,color:#000
+style K fill:#ffe0b3,stroke:#ff8c00,stroke-width:2px,color:#000
+style I fill:#ffcccc,stroke:#cc0000,stroke-width:2px,color:#000
+style J fill:#ffcccc,stroke:#cc0000,stroke-width:2px,color:#000
+style L fill:#ffcccc,stroke:#cc0000,stroke-width:2px,color:#000
+style N fill:#b3e6b3,stroke:#2e7d32,stroke-width:2px,color:#000
+```
+
+# Local vs Cloud / Terminal vs GUI Map
+
+```{mermaid}
+graph LR
+A[Local Terminal] --> B[Local LLM + CLI wrapper]
+A --> C[OpenClaw]
+D[Cloud Terminal] --> E[GitHub Copilot CLI]
+D --> F[Claude Code]
+D --> G[Perplexity CLI]
+H[Cloud GUI] --> I[Microsoft 365 Copilot]
+H --> J[Copilot Cowork]
+H --> K[Perplexity Computer]
+
+%% Style colors
+style B fill:#b3e6b3,stroke:#2e7d32,stroke-width:2px,color:#000
+style C fill:#b3e6b3,stroke:#2e7d32,stroke-width:2px,color:#000
+style E fill:#ffe0b3,stroke:#ff8c00,stroke-width:2px,color:#000
+style F fill:#ffe0b3,stroke:#ff8c00,stroke-width:2px,color:#000
+style G fill:#ffe0b3,stroke:#ff8c00,stroke-width:2px,color:#000
+style I fill:#ffcccc,stroke:#cc0000,stroke-width:2px,color:#000
+style J fill:#ffcccc,stroke:#cc0000,stroke-width:2px,color:#000
+style K fill:#ffcccc,stroke:#cc0000,stroke-width:2px,color:#000
+```
+
+# How These Tools Help Stakeholders
+
+**Students:**  
+
+- Coding skills & reasoning (Copilot CLI with `/plan`/`/fleet`, Claude Code, local LLMs, OpenClaw)  
+- Research queries and study assistance (Perplexity CLI)  
+- Private, reproducible labs (local LLMs, OpenClaw via Ollama)
+- 12-month M365 Premium offer available for college students
+
+**Faculty:**  
+
+- Teaching labs & research coding (CLI-based AI — Copilot CLI, Claude Code)  
+- Multi-file refactors, testing pipelines, autonomous workflows (OpenClaw, Perplexity Computer)  
+- Secure research code and task automation (local LLMs)
+- Cross-IDE workflow: Claude Code in VS Code, JetBrains, or Desktop app
+
+**Staff / Administration:**  
+
+- Workflow automation, document drafting (Microsoft 365 Copilot Wave 3 with App Builder)  
+- Action-oriented task execution (Copilot Cowork — scheduling, research, launch planning)  
+- Research and reporting support (Perplexity Computer, Perplexity CLI)  
+- Secure automation of internal processes (OpenClaw via Ollama, local LLMs)
+
+# Recommendations
+
+1. **Terminal coding & student labs:** Copilot CLI (now fully agentic with `/plan`, `/fleet`, GitHub-native MCP) or Claude Code (Terminal/VS Code/Desktop/Web) for general use; local LLMs for privacy-sensitive environments.  
+2. **Cloud-assisted research & productivity:** Perplexity CLI for Q&A; Perplexity Computer for multi-step workflows; Microsoft 365 Copilot (Wave 3, App Builder) and Cowork for document, scheduling, and action-based tasks.  
+3. **Hybrid / secure adoption:** OpenClaw (via `ollama launch openclaw`) for autonomous local agents with messaging-app access, preserving privacy for sensitive tasks. Use cloud models selectively when privacy allows.
+4. **Cross-device workflows:** Claude Code's Remote Control and Channels support allow sessions started at a workstation to continue on mobile or be triggered by Telegram/Slack/Discord — useful for faculty managing long-running tasks.
+
+# Conclusion
+
+This framework allows the university to **strategically adopt AI tools** according to workflow type, privacy requirements, and stakeholder needs — enhancing **learning, research, and administrative efficiency** while controlling data exposure.
+
+As of April 2026, the landscape has shifted meaningfully toward **agentic execution**: tools no longer just suggest — they plan, delegate, and act. GitHub Copilot CLI, Copilot Cowork, OpenClaw, and Claude Code all now operate as autonomous agents within their respective domains. Institutions should establish clear **acceptable-use policies** and **data classification guidelines** before deploying cloud-based agentic tools at scale.
+
+# References
+
+Anthropic. (2026). *Claude Code overview*. https://docs.anthropic.com/en/docs/claude-code/overview
+
+GitHub. (2026a). *GitHub Copilot*. https://github.com/features/copilot
+
+GitHub. (2026b). *GitHub Copilot CLI*. https://github.com/features/copilot/cli
+
+GitHub. (2026c). *GitHub Copilot CLI best practices*. GitHub Docs. https://docs.github.com/en/copilot/how-tos/copilot-cli/cli-best-practices
+
+Microsoft. (2026a, March 9). *Copilot Cowork: A new way of getting work done*. Microsoft 365 Blog. https://www.microsoft.com/en-us/microsoft-365/blog/2026/03/09/copilot-cowork-a-new-way-of-getting-work-done/
+
+Microsoft. (2026b, March 9). *Powering Frontier Transformation with Copilot and agents*. Microsoft 365 Blog. https://www.microsoft.com/en-us/microsoft-365/blog/2026/03/09/powering-frontier-transformation-with-copilot-and-agents/
+
+Ollama. (2026a). *OpenClaw integration*. Ollama Docs. https://docs.ollama.com/integrations/openclaw
+
+Ollama. (2026b). *Your open source AI assistant*. https://ollama.com
+
+TheR1D. (2026). *ShellGPT*. PyPI. https://pypi.org/project/shell-gpt/
